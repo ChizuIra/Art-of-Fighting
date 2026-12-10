@@ -159,31 +159,44 @@ const Input NO_INPUT= {.direction = NEUTRE,.coup=NONE};
 
 Input get_pressed_input(int pressed){
     switch(pressed){
-        case '1':
+        case KEY_ONE:
+            printf("BASG\n");
             return create_input(BASG,NONE);
-        case '2':
+        case KEY_TWO:
+            printf("BAS\n");
             return create_input(BAS,NONE);
-        case '3':
+        case KEY_THREE:
+            printf("BASD\n");
             return create_input(BASD,NONE);
-        case '4':
+        case KEY_FOUR:
+            printf("GAUCHE\n");
             return create_input(GAUCHE,NONE);
-        case '5':
+        case KEY_FIVE:
+            printf("NEUTRE\n");
             return create_input(NEUTRE,NONE);
-        case '6':
+        case KEY_SIX:
+            printf("DROIT\n");
             return create_input(DROIT,NONE);
-        case '7':
+        case KEY_SEVEN:
+            printf("HAUTG\n");
             return create_input(HAUTG,NONE);
-        case '8':
+        case KEY_EIGHT:
+            printf("HAUT\n");
             return create_input(HAUT,NONE);
-        case '9':
+        case KEY_NINE:
+            printf("HAUTD\n");
             return create_input(HAUTD,NONE);
-        case 'a':
+        case KEY_A:
+            printf("POING\n");
             return create_input(NEUTRE,POING);
-        case 'z':
+        case KEY_Z:
+            printf("GPOING\n");
             return create_input(NEUTRE,GPOING);
-        case 'e':
+        case KEY_E:
+            printf("PIED\n");
             return create_input(NEUTRE,PIED);
-        case 'r':
+        case KEY_R:
+            printf("GPIED\n");
             return create_input(NEUTRE,GPIED);
         default:
             return NO_INPUT;
@@ -329,15 +342,14 @@ int main(){
 
     while(!WindowShouldClose()){
         int key_pressed = GetKeyPressed();
-        printf("%d",key_pressed);
-        
-        // Input input = get_pressed_input(PRESSED);
-        // add_input(&player1.ring,input);
-        // int id_coup_special = find_coup_special(player1.ring,player1.character.moveset);
-        // if(id_coup_special > -1){
-        //    printf("%s\n",player1.character.moveset.array[id_coup_special].name);
-        // }
-        
+        Input input = get_pressed_input(key_pressed);
+        add_input(&player1.ring,input);
+        int id_coup_special = find_coup_special(player1.ring,player1.character.moveset);
+        if(id_coup_special > -1){
+            printf("%s\n",player1.character.moveset.array[id_coup_special].name);
+        }
+
+
 
         BeginDrawing();
         ClearBackground(BLACK);
