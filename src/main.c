@@ -157,33 +157,46 @@ void add_input(Ring *ring,Input input){
 
 const Input NO_INPUT= {.direction = NEUTRE,.coup=NONE};
 
-Input get_pressed_input(char pressed){
+Input get_pressed_input(int pressed){
     switch(pressed){
-        case '1':
+        case KEY_ONE:
+            printf("BASG\n");
             return create_input(BASG,NONE);
-        case '2':
+        case KEY_TWO:
+            printf("BAS\n");
             return create_input(BAS,NONE);
-        case '3':
+        case KEY_THREE:
+            printf("BASD\n");
             return create_input(BASD,NONE);
-        case '4':
+        case KEY_FOUR:
+            printf("GAUCHE\n");
             return create_input(GAUCHE,NONE);
-        case '5':
+        case KEY_FIVE:
+            printf("NEUTRE\n");
             return create_input(NEUTRE,NONE);
-        case '6':
+        case KEY_SIX:
+            printf("DROIT\n");
             return create_input(DROIT,NONE);
-        case '7':
+        case KEY_SEVEN:
+            printf("HAUTG\n");
             return create_input(HAUTG,NONE);
-        case '8':
+        case KEY_EIGHT:
+            printf("HAUT\n");
             return create_input(HAUT,NONE);
-        case '9':
+        case KEY_NINE:
+            printf("HAUTD\n");
             return create_input(HAUTD,NONE);
-        case 'a':
+        case KEY_A:
+            printf("POING\n");
             return create_input(NEUTRE,POING);
-        case 'z':
+        case KEY_Z:
+            printf("GPOING\n");
             return create_input(NEUTRE,GPOING);
-        case 'e':
+        case KEY_E:
+            printf("PIED\n");
             return create_input(NEUTRE,PIED);
-        case 'r':
+        case KEY_R:
+            printf("GPIED\n");
             return create_input(NEUTRE,GPIED);
         default:
             return NO_INPUT;
@@ -326,21 +339,9 @@ int main(){
     HealthBar health_bar2 = create_health_bar(player2);
 
 
-    BeginDrawing();
-    ClearBackground(BLACK);
-
-    draw_health_bar(health_bar1);
-    draw_health_bar(health_bar2);
-
-    draw_player(player1,BLUE);
-    draw_player(player2,RED);
-    DrawLine(1,GROUND,SCREEN_WIDTH, GROUND, WHITE);
-    EndDrawing();
-
-    while(1){
-        char pressed = getchar(); 
-        if(pressed == '\n'){continue;}
-        Input input = get_pressed_input(pressed);
+    while(!WindowShouldClose()){
+        int key_pressed = GetKeyPressed();
+        Input input = get_pressed_input(key_pressed);
         add_input(&player1.ring,input);
         int id_coup_special = find_coup_special(player1.ring,player1.character.moveset);
         if(id_coup_special > -1){
@@ -348,15 +349,18 @@ int main(){
         }
 
 
+
         BeginDrawing();
         ClearBackground(BLACK);
 
         draw_health_bar(health_bar1);
         draw_health_bar(health_bar2);
-
+        
         draw_player(player1,BLUE);
         draw_player(player2,RED);
         DrawLine(1,GROUND,SCREEN_WIDTH,GROUND, WHITE);
         EndDrawing();
     }
+    CloseWindow();  
+    return 0;
 }
