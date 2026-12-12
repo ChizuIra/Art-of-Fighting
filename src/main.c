@@ -338,7 +338,6 @@ int main(){
     HealthBar health_bar1 = create_health_bar(player1);
     HealthBar health_bar2 = create_health_bar(player2);
 
-    //SetTargetFPS(60);  
 
     while(!WindowShouldClose()){
         int key_pressed = GetKeyPressed();
